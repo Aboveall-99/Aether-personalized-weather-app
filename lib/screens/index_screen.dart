@@ -47,7 +47,7 @@ class _ComfortIndexScreenState extends State<ComfortIndexScreen> {
     decodedWeather = jsonDecode(widget.weatherData);
     feelsLike = decodedWeather["main"]["feels_like"];
     humidity = decodedWeather["main"]["humidity"];
-    windSpeed = decodedWeather["wind"]["speed"];
+    windSpeed = (decodedWeather["wind"]["speed"]) * 2.23694;
     var sunrise = decodedWeather["sys"]["sunrise"];
     var sunset = decodedWeather["sys"]["sunset"];
     pressure = decodedWeather["main"]["pressure"];
@@ -89,19 +89,19 @@ class _ComfortIndexScreenState extends State<ComfortIndexScreen> {
   }
   void getWindSpeedMessage(){
 
-    if(windSpeed >= 0 && windSpeed <= 5){
+    if(windSpeed >= 0 && windSpeed <= 6){
       windSpeedMessage = "Calm Air";
     }
     else if(windSpeed >= 6 && windSpeed <= 11){
       windSpeedMessage = "Light Breeze";
     }
-    else if(windSpeed >= 12 && windSpeed <= 19){
+    else if(windSpeed >= 11 && windSpeed <= 19){
       windSpeedMessage = "Moderate Breeze";
     }
-    else if(windSpeed >= 20 && windSpeed <= 28){
+    else if(windSpeed >= 19 && windSpeed <= 28){
       windSpeedMessage = "strong Breeze";
     }
-    else if(windSpeed >= 29 && windSpeed <= 38){
+    else if(windSpeed >= 28 && windSpeed <= 38){
       windSpeedMessage = "High Wind";
     }
     else{
@@ -114,7 +114,7 @@ class _ComfortIndexScreenState extends State<ComfortIndexScreen> {
     if(pressure < 1009){
       pressureMessage = "Low";
     }
-    else if(pressure >= 1009){
+    else if(pressure >= 1009 && pressure <= 1023){
       pressureMessage = "Normal";
     }
     else if(pressure > 1023){
@@ -308,7 +308,7 @@ class _ComfortIndexScreenState extends State<ComfortIndexScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Text("Pres(pa)",
+                            Text("Pres(hPa)",
                               style: kSunriseAndSunsetTextStyle,
                             ),
                             Text(pressureMessage,
