@@ -99,7 +99,7 @@ class _ComfortIndexScreenState extends State<ComfortIndexScreen> {
       windSpeedMessage = "Moderate Breeze";
     }
     else if(windSpeed >= 19 && windSpeed <= 28){
-      windSpeedMessage = "strong Breeze";
+      windSpeedMessage = "Strong Breeze";
     }
     else if(windSpeed >= 28 && windSpeed <= 38){
       windSpeedMessage = "High Wind";
