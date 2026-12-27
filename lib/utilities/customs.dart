@@ -1,4 +1,5 @@
 
+
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'dart:math';
@@ -17,10 +18,10 @@ class LocationIcon extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(0, 0, 20, 0),
       child: Container(
         decoration: BoxDecoration(
-            color: Color.fromRGBO(255, 255, 255, 1),
+            color: Color.fromRGBO(176, 223, 241, 1),
             shape: BoxShape.circle,
             border: Border.all(
-                color: Colors.white,
+                color: Color.fromRGBO(176, 223, 241, 1),
                 width: 4
             )
         ),
@@ -45,23 +46,25 @@ class GlassContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
-        child: Container(
-          margin: EdgeInsets.fromLTRB(20, 0, 20, 0),
-          padding: EdgeInsets.all(15),
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.15),
-            borderRadius: BorderRadius.all(
-              Radius.circular(radius),
+    return SafeArea(
+      child: ClipRect(
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
+          child: Container(
+            margin: EdgeInsets.fromLTRB(10, 0, 10, 0),
+            padding: EdgeInsets.all(15),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.15),
+              borderRadius: BorderRadius.all(
+                Radius.circular(radius),
+              ),
+              border: Border.all(
+                color: Colors.white.withValues(alpha: 0.35),
+                width: 1.0,
+              ),
             ),
-            border: Border.all(
-              color: Colors.white.withValues(alpha: 1),
-              width: 1.0,
-            ),
+            child: child
           ),
-          child: child
         ),
       ),
     );
@@ -144,7 +147,7 @@ class _HaloSunPainter extends CustomPainter {
 
       final rayRect = RRect.fromRectAndRadius(
         Rect.fromLTWH(-rayWidth / 2, -rayOffset - rayLength, rayWidth, rayLength),
-        Radius.circular(rayWidth / 2), // Round pill caps
+        Radius.circular(rayWidth / 2),
       );
 
       canvas.drawRRect(rayRect, paint);
@@ -161,18 +164,42 @@ class NavigatorButton extends StatelessWidget {
   const NavigatorButton({
     super.key,
     required this.child,
-    this.onTap
+    required this.onTap
   });
   final Widget child;
-  final Function? onTap;
+  final Function onTap;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
         onTap: (){
-
+          onTap.call();
         },
         child: child
     );
+  }
+}
+
+class NoThumbShape extends SliderComponentShape {
+  const NoThumbShape();
+
+  @override
+  Size getPreferredSize(bool isEnabled, bool isDiscrete) => Size.zero;
+
+  @override
+  void paint(
+      PaintingContext context,
+      Offset center, {
+        required Animation<double> activationAnimation,
+        required Animation<double> enableAnimation,
+        required bool isDiscrete,
+        required TextPainter labelPainter,
+        required RenderBox parentBox,
+        required SliderThemeData sliderTheme,
+        required TextDirection textDirection,
+        required double value,
+        required double textScaleFactor,
+        required Size sizeWithOverflow,
+      }) {
   }
 }

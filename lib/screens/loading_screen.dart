@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'weather.dart';
+import '../networking/weather.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'current_weather_screen.dart';
+import 'main_screen.dart';
 
 
 
@@ -23,12 +23,12 @@ class _LoadingScreenState extends State<LoadingScreen> {
   GetWeather weather = GetWeather();
 
   void getWeather() async {
-    var weatherData = await weather.getCurrentWeatherData();
-    var hourlyWeatherData = await weather.getHourlyWeatherData();
+    var openWeatherData = await weather.getCurrentWeatherData();
+    var meteoWeatherData = await weather.getHourlyWeatherData();
     Navigator.push(context, MaterialPageRoute(builder: (context){
-      return CurrentWeatherScreen(
-        weatherData: weatherData,
-        hourlyWeatherData: hourlyWeatherData,
+      return Mainstream(
+        weatherData: openWeatherData,
+        meteoWeatherData: meteoWeatherData,
       );
     }));
   }

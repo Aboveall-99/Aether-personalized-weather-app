@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:weather_app_version_2/loading_screen.dart';
+import 'package:weather_app_version_2/screens/loading_screen.dart';
 
 
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,6 +19,7 @@ void main() async{
             )
           )
         ),
+        navigatorKey: navigatorKey,
         debugShowCheckedModeBanner: false,
         home: LoadingScreen(),
       )
